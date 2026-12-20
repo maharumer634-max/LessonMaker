@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c421583135044e3a886021720685ed94" Name="Diagram1">
+        <EntityTypeShape EntityType="LessonMakerModel.Course" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.DataCell" Width="1.5" PointX="7.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.Lesson" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.LessonImage" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.LessonKeyword" Width="1.5" PointX="5.25" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.Semester" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.Student" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.StudentAssignment" Width="1.5" PointX="3" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.TableOfContent" Width="1.5" PointX="5.25" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.Teacher" Width="1.5" PointX="3.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LessonMakerModel.TeacherAssignment" Width="1.5" PointX="6" PointY="7" IsExpanded="true" />
+        <AssociationConnector Association="LessonMakerModel.FK__Lesson__CourseId__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__TeacherAs__Cours__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__Lesson__StudentI__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__Lesson__TeacherI__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__LessonIma__Lesso__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__LessonKey__Lesso__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__TableOfCo__Lesso__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__TeacherAs__Semes__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__StudentAs__Stude__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="LessonMakerModel.FK__TeacherAs__Teach__534D60F1" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="LessonMakerModel.ColleagueCourseRequest" Width="1.5" PointX="11" PointY="13" />
+        <EntityTypeShape EntityType="LessonMakerModel.CourseAccess" Width="1.5" PointX="8" PointY="10.5" />
+        <EntityTypeShape EntityType="LessonMakerModel.LessonEditRequest" Width="1.5" PointX="8" PointY="14.375" />
+        <AssociationConnector Association="LessonMakerModel.FK__Colleague__Cours__76969D2E" />
+        <AssociationConnector Association="LessonMakerModel.FK__Colleague__Cours__778AC167" />
+        <AssociationConnector Association="LessonMakerModel.FK__Colleague__Reque__75A278F5" />
+        <AssociationConnector Association="LessonMakerModel.FK__CourseAcc__Cours__6FE99F9F" />
+        <AssociationConnector Association="LessonMakerModel.FK__CourseAcc__Grant__72C60C4A" />
+        <AssociationConnector Association="LessonMakerModel.FK__CourseAcc__Semes__70DDC3D8" />
+        <AssociationConnector Association="LessonMakerModel.FK__CourseAcc__Stude__71D1E811" />
+        <AssociationConnector Association="LessonMakerModel.FK__LessonEdi__Lesso__7A672E12" />
+        <AssociationConnector Association="LessonMakerModel.FK__LessonEdi__Stude__7B5B524B" />
+        <AssociationConnector Association="LessonMakerModel.FK__LessonEdi__Teach__7C4F7684" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

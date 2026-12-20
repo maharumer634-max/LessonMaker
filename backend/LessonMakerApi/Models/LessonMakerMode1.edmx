@@ -1,0 +1,1242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="LessonMakerModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ColleagueCourseRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestingTeacherId" Type="int" />
+          <Property Name="CourseOwnerTeacherId" Type="int" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="SemesterId" Type="int" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="RequestDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Course">
+          <Key>
+            <PropertyRef Name="CourseId" />
+          </Key>
+          <Property Name="CourseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CourseCode" Type="varchar" MaxLength="50" />
+          <Property Name="CourseName" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="CourseAccess">
+          <Key>
+            <PropertyRef Name="CourseAccessId" />
+          </Key>
+          <Property Name="CourseAccessId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="SemesterId" Type="int" />
+          <Property Name="StudentId" Type="int" />
+          <Property Name="GrantedByTeacherId" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="DataCell">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Lesson">
+          <Key>
+            <PropertyRef Name="LessonId" />
+          </Key>
+          <Property Name="LessonId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TeacherId" Type="int" />
+          <Property Name="StudentId" Type="int" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="OriginalLessonId" Type="int" />
+          <Property Name="IsSharedCopy" Type="bit" />
+          <Property Name="LessonTitle" Type="nvarchar" MaxLength="200" />
+          <Property Name="LessonContent" Type="nvarchar(max)" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LessonEditRequest">
+          <Key>
+            <PropertyRef Name="LessonEditRequestId" />
+          </Key>
+          <Property Name="LessonEditRequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LessonId" Type="int" />
+          <Property Name="StudentId" Type="int" />
+          <Property Name="TeacherId" Type="int" />
+          <Property Name="ProposedContent" Type="nvarchar(max)" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="IsDeferred" Type="bit" />
+          <Property Name="RequestedAt" Type="datetime2" Precision="7" />
+          <Property Name="ReviewedAt" Type="datetime2" Precision="7" />
+          <Property Name="ReviewComment" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="LessonImage">
+          <Key>
+            <PropertyRef Name="LessonImageId" />
+          </Key>
+          <Property Name="LessonImageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LessonId" Type="int" />
+          <Property Name="ImageUrl" Type="varchar(max)" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LessonKeyword">
+          <Key>
+            <PropertyRef Name="LessonKeywordId" />
+          </Key>
+          <Property Name="LessonKeywordId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LessonId" Type="int" />
+          <Property Name="Keyword" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Semester">
+          <Key>
+            <PropertyRef Name="semesterId" />
+          </Key>
+          <Property Name="semesterId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="semesterName" Type="varchar" MaxLength="50" />
+          <Property Name="isCurrent" Type="bit" />
+        </EntityType>
+        <EntityType Name="Student">
+          <Key>
+            <PropertyRef Name="StudentId" />
+          </Key>
+          <Property Name="StudentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AridNo" Type="varchar" MaxLength="50" />
+          <Property Name="StudentName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="150" />
+          <Property Name="Password" Type="varchar" MaxLength="255" />
+          <Property Name="CGPA" Type="decimal" Precision="3" Scale="2" />
+        </EntityType>
+        <EntityType Name="StudentAssignment">
+          <Key>
+            <PropertyRef Name="StudentAssignmentId" />
+          </Key>
+          <Property Name="StudentAssignmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StudentId" Type="int" />
+          <Property Name="TeacherId" Type="int" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="SemesterId" Type="int" />
+        </EntityType>
+        <EntityType Name="TableOfContent">
+          <Key>
+            <PropertyRef Name="TableOfContentId" />
+          </Key>
+          <Property Name="TableOfContentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LessonId" Type="int" />
+          <Property Name="HeadingTitle" Type="nvarchar" MaxLength="200" />
+          <Property Name="HeadingLevel" Type="int" />
+          <Property Name="HeadingId" Type="varchar" MaxLength="100" />
+          <Property Name="SortOrder" Type="int" />
+        </EntityType>
+        <EntityType Name="Teacher">
+          <Key>
+            <PropertyRef Name="TeacherId" />
+          </Key>
+          <Property Name="TeacherId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TeacherCode" Type="varchar" MaxLength="50" />
+          <Property Name="TeacherName" Type="nvarchar" MaxLength="150" />
+          <Property Name="Email" Type="varchar" MaxLength="255" />
+          <Property Name="Password" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TeacherAssignment">
+          <Key>
+            <PropertyRef Name="TeacherAssignmentId" />
+          </Key>
+          <Property Name="TeacherAssignmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TeacherId" Type="int" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="SemesterId" Type="int" />
+        </EntityType>
+        <Association Name="FK__Colleague__Cours__76969D2E">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1" />
+          <End Role="ColleagueCourseRequest" Type="Self.ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="CourseOwnerTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Colleague__Cours__778AC167">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="ColleagueCourseRequest" Type="Self.ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Colleague__Reque__75A278F5">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1" />
+          <End Role="ColleagueCourseRequest" Type="Self.ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="RequestingTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Cours__6FE99F9F">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="CourseAccess" Type="Self.CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Grant__72C60C4A">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1" />
+          <End Role="CourseAccess" Type="Self.CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="GrantedByTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Semes__70DDC3D8">
+          <End Role="Semester" Type="Self.Semester" Multiplicity="0..1" />
+          <End Role="CourseAccess" Type="Self.CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Semester">
+              <PropertyRef Name="semesterId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="SemesterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Stude__71D1E811">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+          <End Role="CourseAccess" Type="Self.CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lesson__CourseId__5CD6CB2B">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lesson__StudentI__5BE2A6F2">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lesson__TeacherI__5AEE82B9">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Lesso__7A672E12">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonEditRequest" Type="Self.LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Stude__7B5B524B">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonEditRequest" Type="Self.LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Teach__7C4F7684">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonEditRequest" Type="Self.LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonIma__Lesso__628FA481">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonImage" Type="Self.LessonImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonImage">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonKey__Lesso__656C112C">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonKeyword" Type="Self.LessonKeyword" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonKeyword">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__StudentAs__Stude__5812160E">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StudentAssignment" Type="Self.StudentAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="StudentAssignment">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TableOfCo__Lesso__5FB337D6">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TableOfContent" Type="Self.TableOfContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="TableOfContent">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Cours__5441852A">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Semes__5535A963">
+          <End Role="Semester" Type="Self.Semester" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Semester">
+              <PropertyRef Name="semesterId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="SemesterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Teach__534D60F1">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LessonMakerModelStoreContainer">
+          <EntitySet Name="ColleagueCourseRequest" EntityType="Self.ColleagueCourseRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Course" EntityType="Self.Course" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CourseAccess" EntityType="Self.CourseAccess" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DataCell" EntityType="Self.DataCell" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Lesson" EntityType="Self.Lesson" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LessonEditRequest" EntityType="Self.LessonEditRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LessonImage" EntityType="Self.LessonImage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LessonKeyword" EntityType="Self.LessonKeyword" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Semester" EntityType="Self.Semester" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Student" EntityType="Self.Student" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StudentAssignment" EntityType="Self.StudentAssignment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TableOfContent" EntityType="Self.TableOfContent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Teacher" EntityType="Self.Teacher" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TeacherAssignment" EntityType="Self.TeacherAssignment" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Colleague__Cours__76969D2E" Association="Self.FK__Colleague__Cours__76969D2E">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Colleague__Cours__778AC167" Association="Self.FK__Colleague__Cours__778AC167">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Colleague__Reque__75A278F5" Association="Self.FK__Colleague__Reque__75A278F5">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Cours__6FE99F9F" Association="Self.FK__CourseAcc__Cours__6FE99F9F">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="CourseAccess" EntitySet="CourseAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Grant__72C60C4A" Association="Self.FK__CourseAcc__Grant__72C60C4A">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="CourseAccess" EntitySet="CourseAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Semes__70DDC3D8" Association="Self.FK__CourseAcc__Semes__70DDC3D8">
+            <End Role="Semester" EntitySet="Semester" />
+            <End Role="CourseAccess" EntitySet="CourseAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Stude__71D1E811" Association="Self.FK__CourseAcc__Stude__71D1E811">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="CourseAccess" EntitySet="CourseAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lesson__CourseId__5CD6CB2B" Association="Self.FK__Lesson__CourseId__5CD6CB2B">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="Lesson" EntitySet="Lesson" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lesson__StudentI__5BE2A6F2" Association="Self.FK__Lesson__StudentI__5BE2A6F2">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="Lesson" EntitySet="Lesson" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lesson__TeacherI__5AEE82B9" Association="Self.FK__Lesson__TeacherI__5AEE82B9">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="Lesson" EntitySet="Lesson" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Lesso__7A672E12" Association="Self.FK__LessonEdi__Lesso__7A672E12">
+            <End Role="Lesson" EntitySet="Lesson" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Stude__7B5B524B" Association="Self.FK__LessonEdi__Stude__7B5B524B">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Teach__7C4F7684" Association="Self.FK__LessonEdi__Teach__7C4F7684">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonIma__Lesso__628FA481" Association="Self.FK__LessonIma__Lesso__628FA481">
+            <End Role="Lesson" EntitySet="Lesson" />
+            <End Role="LessonImage" EntitySet="LessonImage" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonKey__Lesso__656C112C" Association="Self.FK__LessonKey__Lesso__656C112C">
+            <End Role="Lesson" EntitySet="Lesson" />
+            <End Role="LessonKeyword" EntitySet="LessonKeyword" />
+          </AssociationSet>
+          <AssociationSet Name="FK__StudentAs__Stude__5812160E" Association="Self.FK__StudentAs__Stude__5812160E">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="StudentAssignment" EntitySet="StudentAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TableOfCo__Lesso__5FB337D6" Association="Self.FK__TableOfCo__Lesso__5FB337D6">
+            <End Role="Lesson" EntitySet="Lesson" />
+            <End Role="TableOfContent" EntitySet="TableOfContent" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Cours__5441852A" Association="Self.FK__TeacherAs__Cours__5441852A">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Semes__5535A963" Association="Self.FK__TeacherAs__Semes__5535A963">
+            <End Role="Semester" EntitySet="Semester" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Teach__534D60F1" Association="Self.FK__TeacherAs__Teach__534D60F1">
+            <End Role="Teacher" EntitySet="Teacher" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignment" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LessonMakerModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Course">
+          <Key>
+            <PropertyRef Name="CourseId" />
+          </Key>
+          <Property Name="CourseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CourseCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CourseName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Lessons" Relationship="Self.FK__Lesson__CourseId__5CD6CB2B" FromRole="Course" ToRole="Lesson" />
+          <NavigationProperty Name="TeacherAssignments" Relationship="Self.FK__TeacherAs__Cours__5441852A" FromRole="Course" ToRole="TeacherAssignment" />
+          <NavigationProperty Name="ColleagueCourseRequests" Relationship="LessonMakerModel.FK__Colleague__Cours__778AC167" FromRole="Course" ToRole="ColleagueCourseRequest" />
+          <NavigationProperty Name="CourseAccesses" Relationship="LessonMakerModel.FK__CourseAcc__Cours__6FE99F9F" FromRole="Course" ToRole="CourseAccess" />
+        </EntityType>
+        <EntityType Name="DataCell">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Lesson">
+          <Key>
+            <PropertyRef Name="LessonId" />
+          </Key>
+          <Property Name="LessonId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TeacherId" Type="Int32" />
+          <Property Name="StudentId" Type="Int32" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="OriginalLessonId" Type="Int32" />
+          <Property Name="IsSharedCopy" Type="Boolean" />
+          <Property Name="LessonTitle" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="LessonContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Course" Relationship="Self.FK__Lesson__CourseId__5CD6CB2B" FromRole="Lesson" ToRole="Course" />
+          <NavigationProperty Name="Student" Relationship="Self.FK__Lesson__StudentI__5BE2A6F2" FromRole="Lesson" ToRole="Student" />
+          <NavigationProperty Name="Teacher" Relationship="Self.FK__Lesson__TeacherI__5AEE82B9" FromRole="Lesson" ToRole="Teacher" />
+          <NavigationProperty Name="LessonImages" Relationship="Self.FK__LessonIma__Lesso__628FA481" FromRole="Lesson" ToRole="LessonImage" />
+          <NavigationProperty Name="LessonKeywords" Relationship="Self.FK__LessonKey__Lesso__656C112C" FromRole="Lesson" ToRole="LessonKeyword" />
+          <NavigationProperty Name="TableOfContents" Relationship="Self.FK__TableOfCo__Lesso__5FB337D6" FromRole="Lesson" ToRole="TableOfContent" />
+          <NavigationProperty Name="LessonEditRequests" Relationship="LessonMakerModel.FK__LessonEdi__Lesso__7A672E12" FromRole="Lesson" ToRole="LessonEditRequest" />
+        </EntityType>
+        <EntityType Name="LessonImage">
+          <Key>
+            <PropertyRef Name="LessonImageId" />
+          </Key>
+          <Property Name="LessonImageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LessonId" Type="Int32" />
+          <Property Name="ImageUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Lesson" Relationship="Self.FK__LessonIma__Lesso__628FA481" FromRole="LessonImage" ToRole="Lesson" />
+        </EntityType>
+        <EntityType Name="LessonKeyword">
+          <Key>
+            <PropertyRef Name="LessonKeywordId" />
+          </Key>
+          <Property Name="LessonKeywordId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LessonId" Type="Int32" />
+          <Property Name="Keyword" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Lesson" Relationship="Self.FK__LessonKey__Lesso__656C112C" FromRole="LessonKeyword" ToRole="Lesson" />
+        </EntityType>
+        <EntityType Name="Semester">
+          <Key>
+            <PropertyRef Name="semesterId" />
+          </Key>
+          <Property Name="semesterId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="semesterName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="isCurrent" Type="Boolean" />
+          <NavigationProperty Name="TeacherAssignments" Relationship="Self.FK__TeacherAs__Semes__5535A963" FromRole="Semester" ToRole="TeacherAssignment" />
+          <NavigationProperty Name="CourseAccesses" Relationship="LessonMakerModel.FK__CourseAcc__Semes__70DDC3D8" FromRole="Semester" ToRole="CourseAccess" />
+        </EntityType>
+        <EntityType Name="Student">
+          <Key>
+            <PropertyRef Name="StudentId" />
+          </Key>
+          <Property Name="StudentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AridNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StudentName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CGPA" Type="Decimal" Precision="3" Scale="2" />
+          <NavigationProperty Name="Lessons" Relationship="Self.FK__Lesson__StudentI__5BE2A6F2" FromRole="Student" ToRole="Lesson" />
+          <NavigationProperty Name="StudentAssignments" Relationship="Self.FK__StudentAs__Stude__5812160E" FromRole="Student" ToRole="StudentAssignment" />
+          <NavigationProperty Name="CourseAccesses" Relationship="LessonMakerModel.FK__CourseAcc__Stude__71D1E811" FromRole="Student" ToRole="CourseAccess" />
+          <NavigationProperty Name="LessonEditRequests" Relationship="LessonMakerModel.FK__LessonEdi__Stude__7B5B524B" FromRole="Student" ToRole="LessonEditRequest" />
+        </EntityType>
+        <EntityType Name="StudentAssignment">
+          <Key>
+            <PropertyRef Name="StudentAssignmentId" />
+          </Key>
+          <Property Name="StudentAssignmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int32" />
+          <Property Name="TeacherId" Type="Int32" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="SemesterId" Type="Int32" />
+          <NavigationProperty Name="Student" Relationship="Self.FK__StudentAs__Stude__5812160E" FromRole="StudentAssignment" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="TableOfContent">
+          <Key>
+            <PropertyRef Name="TableOfContentId" />
+          </Key>
+          <Property Name="TableOfContentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LessonId" Type="Int32" />
+          <Property Name="HeadingTitle" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="HeadingLevel" Type="Int32" />
+          <Property Name="HeadingId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SortOrder" Type="Int32" />
+          <NavigationProperty Name="Lesson" Relationship="Self.FK__TableOfCo__Lesso__5FB337D6" FromRole="TableOfContent" ToRole="Lesson" />
+        </EntityType>
+        <EntityType Name="Teacher">
+          <Key>
+            <PropertyRef Name="TeacherId" />
+          </Key>
+          <Property Name="TeacherId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TeacherCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TeacherName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Lessons" Relationship="Self.FK__Lesson__TeacherI__5AEE82B9" FromRole="Teacher" ToRole="Lesson" />
+          <NavigationProperty Name="TeacherAssignments" Relationship="Self.FK__TeacherAs__Teach__534D60F1" FromRole="Teacher" ToRole="TeacherAssignment" />
+          <NavigationProperty Name="ColleagueCourseRequests" Relationship="LessonMakerModel.FK__Colleague__Cours__76969D2E" FromRole="Teacher" ToRole="ColleagueCourseRequest" />
+          <NavigationProperty Name="ColleagueCourseRequests1" Relationship="LessonMakerModel.FK__Colleague__Reque__75A278F5" FromRole="Teacher" ToRole="ColleagueCourseRequest" />
+          <NavigationProperty Name="CourseAccesses" Relationship="LessonMakerModel.FK__CourseAcc__Grant__72C60C4A" FromRole="Teacher" ToRole="CourseAccess" />
+          <NavigationProperty Name="LessonEditRequests" Relationship="LessonMakerModel.FK__LessonEdi__Teach__7C4F7684" FromRole="Teacher" ToRole="LessonEditRequest" />
+        </EntityType>
+        <EntityType Name="TeacherAssignment">
+          <Key>
+            <PropertyRef Name="TeacherAssignmentId" />
+          </Key>
+          <Property Name="TeacherAssignmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TeacherId" Type="Int32" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="SemesterId" Type="Int32" />
+          <NavigationProperty Name="Course" Relationship="Self.FK__TeacherAs__Cours__5441852A" FromRole="TeacherAssignment" ToRole="Course" />
+          <NavigationProperty Name="Semester" Relationship="Self.FK__TeacherAs__Semes__5535A963" FromRole="TeacherAssignment" ToRole="Semester" />
+          <NavigationProperty Name="Teacher" Relationship="Self.FK__TeacherAs__Teach__534D60F1" FromRole="TeacherAssignment" ToRole="Teacher" />
+        </EntityType>
+        <Association Name="FK__Lesson__CourseId__5CD6CB2B">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Cours__5441852A">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lesson__StudentI__5BE2A6F2">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lesson__TeacherI__5AEE82B9">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1" />
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="Lesson">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonIma__Lesso__628FA481">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonImage" Type="Self.LessonImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonImage">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonKey__Lesso__656C112C">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LessonKeyword" Type="Self.LessonKeyword" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonKeyword">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TableOfCo__Lesso__5FB337D6">
+          <End Role="Lesson" Type="Self.Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TableOfContent" Type="Self.TableOfContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="TableOfContent">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Semes__5535A963">
+          <End Role="Semester" Type="Self.Semester" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Semester">
+              <PropertyRef Name="semesterId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="SemesterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__StudentAs__Stude__5812160E">
+          <End Role="Student" Type="Self.Student" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StudentAssignment" Type="Self.StudentAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="StudentAssignment">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TeacherAs__Teach__534D60F1">
+          <End Role="Teacher" Type="Self.Teacher" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TeacherAssignment" Type="Self.TeacherAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="TeacherAssignment">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LessonMakerEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Courses" EntityType="Self.Course" />
+          <EntitySet Name="DataCells" EntityType="Self.DataCell" />
+          <EntitySet Name="Lessons" EntityType="Self.Lesson" />
+          <EntitySet Name="LessonImages" EntityType="Self.LessonImage" />
+          <EntitySet Name="LessonKeywords" EntityType="Self.LessonKeyword" />
+          <EntitySet Name="Semesters" EntityType="Self.Semester" />
+          <EntitySet Name="Students" EntityType="Self.Student" />
+          <EntitySet Name="StudentAssignments" EntityType="Self.StudentAssignment" />
+          <EntitySet Name="TableOfContents" EntityType="Self.TableOfContent" />
+          <EntitySet Name="Teachers" EntityType="Self.Teacher" />
+          <EntitySet Name="TeacherAssignments" EntityType="Self.TeacherAssignment" />
+          <AssociationSet Name="FK__Lesson__CourseId__5CD6CB2B" Association="Self.FK__Lesson__CourseId__5CD6CB2B">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="Lesson" EntitySet="Lessons" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Cours__5441852A" Association="Self.FK__TeacherAs__Cours__5441852A">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lesson__StudentI__5BE2A6F2" Association="Self.FK__Lesson__StudentI__5BE2A6F2">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="Lesson" EntitySet="Lessons" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lesson__TeacherI__5AEE82B9" Association="Self.FK__Lesson__TeacherI__5AEE82B9">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="Lesson" EntitySet="Lessons" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonIma__Lesso__628FA481" Association="Self.FK__LessonIma__Lesso__628FA481">
+            <End Role="Lesson" EntitySet="Lessons" />
+            <End Role="LessonImage" EntitySet="LessonImages" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonKey__Lesso__656C112C" Association="Self.FK__LessonKey__Lesso__656C112C">
+            <End Role="Lesson" EntitySet="Lessons" />
+            <End Role="LessonKeyword" EntitySet="LessonKeywords" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TableOfCo__Lesso__5FB337D6" Association="Self.FK__TableOfCo__Lesso__5FB337D6">
+            <End Role="Lesson" EntitySet="Lessons" />
+            <End Role="TableOfContent" EntitySet="TableOfContents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Semes__5535A963" Association="Self.FK__TeacherAs__Semes__5535A963">
+            <End Role="Semester" EntitySet="Semesters" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__StudentAs__Stude__5812160E" Association="Self.FK__StudentAs__Stude__5812160E">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="StudentAssignment" EntitySet="StudentAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TeacherAs__Teach__534D60F1" Association="Self.FK__TeacherAs__Teach__534D60F1">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="TeacherAssignment" EntitySet="TeacherAssignments" />
+          </AssociationSet>
+          <EntitySet Name="ColleagueCourseRequests" EntityType="LessonMakerModel.ColleagueCourseRequest" />
+          <EntitySet Name="CourseAccesses" EntityType="LessonMakerModel.CourseAccess" />
+          <EntitySet Name="LessonEditRequests" EntityType="LessonMakerModel.LessonEditRequest" />
+          <AssociationSet Name="FK__Colleague__Cours__76969D2E" Association="LessonMakerModel.FK__Colleague__Cours__76969D2E">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Colleague__Cours__778AC167" Association="LessonMakerModel.FK__Colleague__Cours__778AC167">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Colleague__Reque__75A278F5" Association="LessonMakerModel.FK__Colleague__Reque__75A278F5">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="ColleagueCourseRequest" EntitySet="ColleagueCourseRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Cours__6FE99F9F" Association="LessonMakerModel.FK__CourseAcc__Cours__6FE99F9F">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="CourseAccess" EntitySet="CourseAccesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Grant__72C60C4A" Association="LessonMakerModel.FK__CourseAcc__Grant__72C60C4A">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="CourseAccess" EntitySet="CourseAccesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Semes__70DDC3D8" Association="LessonMakerModel.FK__CourseAcc__Semes__70DDC3D8">
+            <End Role="Semester" EntitySet="Semesters" />
+            <End Role="CourseAccess" EntitySet="CourseAccesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CourseAcc__Stude__71D1E811" Association="LessonMakerModel.FK__CourseAcc__Stude__71D1E811">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="CourseAccess" EntitySet="CourseAccesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Lesso__7A672E12" Association="LessonMakerModel.FK__LessonEdi__Lesso__7A672E12">
+            <End Role="Lesson" EntitySet="Lessons" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Stude__7B5B524B" Association="LessonMakerModel.FK__LessonEdi__Stude__7B5B524B">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LessonEdi__Teach__7C4F7684" Association="LessonMakerModel.FK__LessonEdi__Teach__7C4F7684">
+            <End Role="Teacher" EntitySet="Teachers" />
+            <End Role="LessonEditRequest" EntitySet="LessonEditRequests" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ColleagueCourseRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestingTeacherId" Type="Int32" />
+          <Property Name="CourseOwnerTeacherId" Type="Int32" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="SemesterId" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RequestDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Teacher" Relationship="LessonMakerModel.FK__Colleague__Cours__76969D2E" FromRole="ColleagueCourseRequest" ToRole="Teacher" />
+          <NavigationProperty Name="Course" Relationship="LessonMakerModel.FK__Colleague__Cours__778AC167" FromRole="ColleagueCourseRequest" ToRole="Course" />
+          <NavigationProperty Name="Teacher1" Relationship="LessonMakerModel.FK__Colleague__Reque__75A278F5" FromRole="ColleagueCourseRequest" ToRole="Teacher" />
+        </EntityType>
+        <EntityType Name="CourseAccess">
+          <Key>
+            <PropertyRef Name="CourseAccessId" />
+          </Key>
+          <Property Name="CourseAccessId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="SemesterId" Type="Int32" />
+          <Property Name="StudentId" Type="Int32" />
+          <Property Name="GrantedByTeacherId" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="Course" Relationship="LessonMakerModel.FK__CourseAcc__Cours__6FE99F9F" FromRole="CourseAccess" ToRole="Course" />
+          <NavigationProperty Name="Teacher" Relationship="LessonMakerModel.FK__CourseAcc__Grant__72C60C4A" FromRole="CourseAccess" ToRole="Teacher" />
+          <NavigationProperty Name="Semester" Relationship="LessonMakerModel.FK__CourseAcc__Semes__70DDC3D8" FromRole="CourseAccess" ToRole="Semester" />
+          <NavigationProperty Name="Student" Relationship="LessonMakerModel.FK__CourseAcc__Stude__71D1E811" FromRole="CourseAccess" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="LessonEditRequest">
+          <Key>
+            <PropertyRef Name="LessonEditRequestId" />
+          </Key>
+          <Property Name="LessonEditRequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LessonId" Type="Int32" />
+          <Property Name="StudentId" Type="Int32" />
+          <Property Name="TeacherId" Type="Int32" />
+          <Property Name="ProposedContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IsDeferred" Type="Boolean" />
+          <Property Name="RequestedAt" Type="DateTime" Precision="7" />
+          <Property Name="ReviewedAt" Type="DateTime" Precision="7" />
+          <Property Name="ReviewComment" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Lesson" Relationship="LessonMakerModel.FK__LessonEdi__Lesso__7A672E12" FromRole="LessonEditRequest" ToRole="Lesson" />
+          <NavigationProperty Name="Student" Relationship="LessonMakerModel.FK__LessonEdi__Stude__7B5B524B" FromRole="LessonEditRequest" ToRole="Student" />
+          <NavigationProperty Name="Teacher" Relationship="LessonMakerModel.FK__LessonEdi__Teach__7C4F7684" FromRole="LessonEditRequest" ToRole="Teacher" />
+        </EntityType>
+        <Association Name="FK__Colleague__Cours__76969D2E">
+          <End Type="LessonMakerModel.Teacher" Role="Teacher" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.ColleagueCourseRequest" Role="ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="CourseOwnerTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Colleague__Cours__778AC167">
+          <End Type="LessonMakerModel.Course" Role="Course" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.ColleagueCourseRequest" Role="ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Colleague__Reque__75A278F5">
+          <End Type="LessonMakerModel.Teacher" Role="Teacher" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.ColleagueCourseRequest" Role="ColleagueCourseRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="ColleagueCourseRequest">
+              <PropertyRef Name="RequestingTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Cours__6FE99F9F">
+          <End Type="LessonMakerModel.Course" Role="Course" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.CourseAccess" Role="CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Grant__72C60C4A">
+          <End Type="LessonMakerModel.Teacher" Role="Teacher" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.CourseAccess" Role="CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="GrantedByTeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Semes__70DDC3D8">
+          <End Type="LessonMakerModel.Semester" Role="Semester" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.CourseAccess" Role="CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Semester">
+              <PropertyRef Name="semesterId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="SemesterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CourseAcc__Stude__71D1E811">
+          <End Type="LessonMakerModel.Student" Role="Student" Multiplicity="0..1" />
+          <End Type="LessonMakerModel.CourseAccess" Role="CourseAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="CourseAccess">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Lesso__7A672E12">
+          <End Type="LessonMakerModel.Lesson" Role="Lesson" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="LessonMakerModel.LessonEditRequest" Role="LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lesson">
+              <PropertyRef Name="LessonId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="LessonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Stude__7B5B524B">
+          <End Type="LessonMakerModel.Student" Role="Student" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="LessonMakerModel.LessonEditRequest" Role="LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LessonEdi__Teach__7C4F7684">
+          <End Type="LessonMakerModel.Teacher" Role="Teacher" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="LessonMakerModel.LessonEditRequest" Role="LessonEditRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teacher">
+              <PropertyRef Name="TeacherId" />
+            </Principal>
+            <Dependent Role="LessonEditRequest">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LessonMakerModelStoreContainer" CdmEntityContainer="LessonMakerEntities">
+          <EntitySetMapping Name="Courses">
+            <EntityTypeMapping TypeName="LessonMakerModel.Course">
+              <MappingFragment StoreEntitySet="Course">
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="CourseCode" ColumnName="CourseCode" />
+                <ScalarProperty Name="CourseName" ColumnName="CourseName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DataCells">
+            <EntityTypeMapping TypeName="LessonMakerModel.DataCell">
+              <MappingFragment StoreEntitySet="DataCell">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Lessons">
+            <EntityTypeMapping TypeName="LessonMakerModel.Lesson">
+              <MappingFragment StoreEntitySet="Lesson">
+                <ScalarProperty Name="LessonId" ColumnName="LessonId" />
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="OriginalLessonId" ColumnName="OriginalLessonId" />
+                <ScalarProperty Name="IsSharedCopy" ColumnName="IsSharedCopy" />
+                <ScalarProperty Name="LessonTitle" ColumnName="LessonTitle" />
+                <ScalarProperty Name="LessonContent" ColumnName="LessonContent" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LessonImages">
+            <EntityTypeMapping TypeName="LessonMakerModel.LessonImage">
+              <MappingFragment StoreEntitySet="LessonImage">
+                <ScalarProperty Name="LessonImageId" ColumnName="LessonImageId" />
+                <ScalarProperty Name="LessonId" ColumnName="LessonId" />
+                <ScalarProperty Name="ImageUrl" ColumnName="ImageUrl" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LessonKeywords">
+            <EntityTypeMapping TypeName="LessonMakerModel.LessonKeyword">
+              <MappingFragment StoreEntitySet="LessonKeyword">
+                <ScalarProperty Name="LessonKeywordId" ColumnName="LessonKeywordId" />
+                <ScalarProperty Name="LessonId" ColumnName="LessonId" />
+                <ScalarProperty Name="Keyword" ColumnName="Keyword" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Semesters">
+            <EntityTypeMapping TypeName="LessonMakerModel.Semester">
+              <MappingFragment StoreEntitySet="Semester">
+                <ScalarProperty Name="semesterId" ColumnName="semesterId" />
+                <ScalarProperty Name="semesterName" ColumnName="semesterName" />
+                <ScalarProperty Name="isCurrent" ColumnName="isCurrent" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Students">
+            <EntityTypeMapping TypeName="LessonMakerModel.Student">
+              <MappingFragment StoreEntitySet="Student">
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="AridNo" ColumnName="AridNo" />
+                <ScalarProperty Name="StudentName" ColumnName="StudentName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="CGPA" ColumnName="CGPA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StudentAssignments">
+            <EntityTypeMapping TypeName="LessonMakerModel.StudentAssignment">
+              <MappingFragment StoreEntitySet="StudentAssignment">
+                <ScalarProperty Name="StudentAssignmentId" ColumnName="StudentAssignmentId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="SemesterId" ColumnName="SemesterId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TableOfContents">
+            <EntityTypeMapping TypeName="LessonMakerModel.TableOfContent">
+              <MappingFragment StoreEntitySet="TableOfContent">
+                <ScalarProperty Name="TableOfContentId" ColumnName="TableOfContentId" />
+                <ScalarProperty Name="LessonId" ColumnName="LessonId" />
+                <ScalarProperty Name="HeadingTitle" ColumnName="HeadingTitle" />
+                <ScalarProperty Name="HeadingLevel" ColumnName="HeadingLevel" />
+                <ScalarProperty Name="HeadingId" ColumnName="HeadingId" />
+                <ScalarProperty Name="SortOrder" ColumnName="SortOrder" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Teachers">
+            <EntityTypeMapping TypeName="LessonMakerModel.Teacher">
+              <MappingFragment StoreEntitySet="Teacher">
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="TeacherCode" ColumnName="TeacherCode" />
+                <ScalarProperty Name="TeacherName" ColumnName="TeacherName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TeacherAssignments">
+            <EntityTypeMapping TypeName="LessonMakerModel.TeacherAssignment">
+              <MappingFragment StoreEntitySet="TeacherAssignment">
+                <ScalarProperty Name="TeacherAssignmentId" ColumnName="TeacherAssignmentId" />
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="SemesterId" ColumnName="SemesterId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ColleagueCourseRequests">
+            <EntityTypeMapping TypeName="LessonMakerModel.ColleagueCourseRequest">
+              <MappingFragment StoreEntitySet="ColleagueCourseRequest">
+                <ScalarProperty Name="SemesterId" ColumnName="SemesterId" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="CourseOwnerTeacherId" ColumnName="CourseOwnerTeacherId" />
+                <ScalarProperty Name="RequestingTeacherId" ColumnName="RequestingTeacherId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CourseAccesses">
+            <EntityTypeMapping TypeName="LessonMakerModel.CourseAccess">
+              <MappingFragment StoreEntitySet="CourseAccess">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="GrantedByTeacherId" ColumnName="GrantedByTeacherId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="SemesterId" ColumnName="SemesterId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="CourseAccessId" ColumnName="CourseAccessId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LessonEditRequests">
+            <EntityTypeMapping TypeName="LessonMakerModel.LessonEditRequest">
+              <MappingFragment StoreEntitySet="LessonEditRequest">
+                <ScalarProperty Name="ReviewComment" ColumnName="ReviewComment" />
+                <ScalarProperty Name="ReviewedAt" ColumnName="ReviewedAt" />
+                <ScalarProperty Name="RequestedAt" ColumnName="RequestedAt" />
+                <ScalarProperty Name="IsDeferred" ColumnName="IsDeferred" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ProposedContent" ColumnName="ProposedContent" />
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="LessonId" ColumnName="LessonId" />
+                <ScalarProperty Name="LessonEditRequestId" ColumnName="LessonEditRequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
